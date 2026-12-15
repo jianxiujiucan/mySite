@@ -14,7 +14,7 @@ const navigation = [
 <template>
   <header class="site-header" :class="{ 'site-header--inner': inner }">
     <RouterLink class="brand" to="/" aria-label="静听风声首页">
-      <SiteLogo :size="30" />
+      <SiteLogo :size="28" />
       <span>静听风声</span>
     </RouterLink>
     <nav v-if="inner" class="site-nav" aria-label="栏目导航">
