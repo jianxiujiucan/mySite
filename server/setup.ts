@@ -1,7 +1,13 @@
 import { readFile } from "node:fs/promises";
 import mysql from "mysql2/promise";
 import dotenv from "dotenv";
-import { albums, calligraphyWorks, profile, projects } from "../shared/content.js";
+import {
+  albums,
+  calligraphyWorks,
+  homeCards,
+  profile,
+  projects,
+} from "../shared/content.js";
 
 dotenv.config();
 
@@ -52,6 +58,12 @@ try {
       profile.avatar,
       JSON.stringify(profile.introduction),
     ],
+  );
+
+  await connection.execute(
+    `INSERT INTO home_settings (id, cards) VALUES (1, ?)
+     ON DUPLICATE KEY UPDATE id = id`,
+    [JSON.stringify(homeCards)],
   );
 
   async function isEmptyTable(table: string) {

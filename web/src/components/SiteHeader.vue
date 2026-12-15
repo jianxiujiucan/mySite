@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import SiteLogo from "./SiteLogo.vue";
+
 defineProps<{ inner?: boolean }>();
 
 const navigation = [
@@ -12,7 +14,7 @@ const navigation = [
 <template>
   <header class="site-header" :class="{ 'site-header--inner': inner }">
     <RouterLink class="brand" to="/" aria-label="静听风声首页">
-      <span class="brand__seal" aria-hidden="true" />
+      <SiteLogo :size="30" />
       <span>静听风声</span>
     </RouterLink>
     <nav v-if="inner" class="site-nav" aria-label="栏目导航">
@@ -46,13 +48,6 @@ const navigation = [
   font-weight: 600;
   letter-spacing: 0.18em;
   font-family: "Noto Serif SC", serif;
-}
-
-.brand__seal {
-  width: 0.875rem;
-  height: 0.875rem;
-  border-radius: 2px;
-  background: var(--my-main-color);
 }
 
 .site-header__edition {

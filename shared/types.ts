@@ -5,6 +5,20 @@ export interface Profile {
   introduction: string[];
 }
 
+export interface HomeCard {
+  title: string;
+  english: string;
+  image: string;
+  route: string;
+  ground: string;
+}
+
+export interface HomeContent {
+  name: string;
+  avatar: string;
+  cards: HomeCard[];
+}
+
 export interface Project {
   id?: number;
   slug: string;

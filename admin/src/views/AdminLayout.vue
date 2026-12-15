@@ -4,6 +4,7 @@ import {
   ExternalLink,
   FileText,
   FolderKanban,
+  House,
   LogOut,
   PenTool,
 } from "lucide-vue-next";
@@ -13,6 +14,7 @@ import { adminApi } from "../api";
 const router = useRouter();
 const webUrl = import.meta.env.DEV ? "http://localhost:3002" : "/";
 const navigation = [
+  { to: "/admin/home", label: "首页管理", icon: House },
   { to: "/admin/profile", label: "简介管理", icon: FileText },
   { to: "/admin/projects", label: "项目管理", icon: FolderKanban },
   { to: "/admin/photography", label: "摄影管理", icon: Camera },

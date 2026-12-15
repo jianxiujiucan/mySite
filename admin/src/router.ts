@@ -17,6 +17,12 @@ const router = createRouter({
       children: [
         { path: "", redirect: "/admin/profile" },
         {
+          path: "home",
+          name: "admin-home",
+          component: () => import("./views/HomeAdmin.vue"),
+          meta: { title: "首页管理 · 静听风声", requiresAdmin: true },
+        },
+        {
           path: "profile",
           name: "admin-profile",
           component: () => import("./views/ProfileAdmin.vue"),

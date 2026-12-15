@@ -1,6 +1,7 @@
 import { computed, ref } from "vue";
 import type {
   CalligraphyWork,
+  HomeCard,
   Photo,
   PhotoAlbum,
   Profile,
@@ -16,6 +17,7 @@ export type AdminAlbum = Omit<PhotoAlbum, "id" | "photos"> & {
 export type AdminWork = CalligraphyWork & { id: number };
 
 export interface AdminContent {
+  homeCards: HomeCard[];
   profile: Profile;
   projects: AdminProject[];
   albums: AdminAlbum[];

@@ -25,11 +25,15 @@ onMounted(async () => {
         >
           {{ paragraph }}
         </p>
-        <RouterLink class="primary-link" to="/projects">看看我的项目</RouterLink>
+        <RouterLink class="primary-link" to="/projects"
+          >看看我的项目</RouterLink
+        >
       </div>
       <div class="about__portrait">
         <span class="about__frame" aria-hidden="true" />
-        <img :src="profile.avatar" :alt="`${profile.name}的插画头像`" />
+        <div class="about__avatar">
+          <img :src="profile.avatar" :alt="`${profile.name}的头像`" />
+        </div>
         <p>WORK · LIFE · CREATION</p>
       </div>
     </main>
@@ -80,14 +84,17 @@ h1 {
   position: relative;
   padding: 3rem;
   text-align: center;
-
-  img {
-    position: relative;
-    width: min(100%, 20rem);
-    display: block;
-    margin: auto;
-    border-radius: 50%;
-    background: var(--my-surface-color);
+  .about__avatar {
+    width: 19.6rem;
+    height: 12rem;
+    margin: 0 auto;
+    img {
+      position: relative;
+      display: block;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
   }
 
   p {

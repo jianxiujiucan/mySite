@@ -3,9 +3,16 @@ import express, { type Request, type Response } from "express";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import type { RowDataPacket } from "mysql2";
-import { albums, calligraphyWorks, profile, projects } from "../shared/content.js";
+import {
+  albums,
+  calligraphyWorks,
+  homeContent,
+  profile,
+  projects,
+} from "../shared/content.js";
 import type {
   CalligraphyWork,
+  HomeContent,
   PhotoAlbum,
   Profile,
   Project,
@@ -23,6 +30,25 @@ app.use("/api/admin", adminRouter);
 
 app.get("/api/health", (_request, response) => {
   response.json({ ok: true, source: pool ? "mysql-or-local-fallback" : "local" });
+});
+
+app.get("/api/home", async (_request, response) => {
+  const data = await databaseOrLocal<HomeContent>(async () => {
+    const [profileRows] = await pool!.query<RowDataPacket[]>(
+      "SELECT name, avatar FROM profile WHERE id = 1",
+    );
+    const [settingsRows] = await pool!.query<RowDataPacket[]>(
+      "SELECT cards FROM home_settings WHERE id = 1",
+    );
+    return {
+      name: profileRows[0]?.name || homeContent.name,
+      avatar: profileRows[0]?.avatar || homeContent.avatar,
+      cards: settingsRows[0]
+        ? JSON.parse(settingsRows[0].cards)
+        : homeContent.cards,
+    };
+  }, () => homeContent);
+  response.json(data);
 });
 
 app.get("/api/profile", async (_request, response) => {

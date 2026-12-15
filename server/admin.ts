@@ -1,6 +1,8 @@
 import { Router, type NextFunction, type Request, type Response } from "express";
 import { unlink } from "node:fs/promises";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
+import { homeCards } from "../shared/content.js";
+import type { HomeCard } from "../shared/types.js";
 import { adminLogin, adminLogout, requireAdmin } from "./auth.js";
 import { pool } from "./db.js";
 import { uploadImage } from "./uploads.js";
@@ -28,6 +30,38 @@ function imageUrl(value: unknown) {
   } catch {
     throw new InputError("图片地址需使用 http(s) 外链或本地上传路径");
   }
+}
+
+function homeRoute(value: unknown) {
+  const result = text(value, "栏目链接");
+  if (result.length > 512 || !/^\/(?!\/)/.test(result)) {
+    throw new InputError("栏目链接需使用以 / 开头的站内路径");
+  }
+  return result;
+}
+
+function color(value: unknown) {
+  const result = text(value, "栏目背景色");
+  if (!/^#[0-9a-f]{6}$/i.test(result)) {
+    throw new InputError("栏目背景色需使用六位十六进制颜色");
+  }
+  return result.toLowerCase();
+}
+
+function homeCardValues(value: unknown): HomeCard[] {
+  if (!Array.isArray(value) || value.length !== 4) {
+    throw new InputError("首页需要保留四个个人栏目");
+  }
+  return value.map((item) => {
+    const card = item as Record<string, unknown>;
+    return {
+      title: text(card.title, "栏目名称"),
+      english: text(card.english, "栏目英文名称"),
+      image: imageUrl(card.image),
+      route: homeRoute(card.route),
+      ground: color(card.ground),
+    };
+  });
 }
 
 function slug(value: unknown) {
@@ -67,6 +101,9 @@ async function firstPhotoSort(albumId: number) {
 }
 
 async function loadContent() {
+  const [homeRows] = await pool!.query<RowDataPacket[]>(
+    "SELECT cards FROM home_settings WHERE id = 1",
+  );
   const [profileRows] = await pool!.query<RowDataPacket[]>(
     "SELECT name, english_name AS englishName, avatar, introduction FROM profile WHERE id = 1",
   );
@@ -88,6 +125,7 @@ async function loadContent() {
   );
 
   return {
+    homeCards: homeRows[0] ? JSON.parse(homeRows[0].cards) : homeCards,
     profile: profileRows[0]
       ? {
           name: profileRows[0].name,
@@ -231,6 +269,32 @@ router.put("/profile", asyncRoute(async (request, response) => {
     [name, englishName, avatar, JSON.stringify(introduction)],
   );
   response.json({ ok: true });
+}));
+
+router.put("/home", asyncRoute(async (request, response) => {
+  const name = text(request.body.name, "首页名称");
+  const avatar = imageUrl(request.body.avatar);
+  const cards = homeCardValues(request.body.cards);
+  const connection = await pool!.getConnection();
+  try {
+    await connection.beginTransaction();
+    await connection.execute(
+      "UPDATE profile SET name = ?, avatar = ? WHERE id = 1",
+      [name, avatar],
+    );
+    await connection.execute(
+      `INSERT INTO home_settings (id, cards) VALUES (1, ?)
+       ON DUPLICATE KEY UPDATE cards = VALUES(cards)`,
+      [JSON.stringify(cards)],
+    );
+    await connection.commit();
+    response.json({ ok: true });
+  } catch (error) {
+    await connection.rollback();
+    throw error;
+  } finally {
+    connection.release();
+  }
 }));
 
 router.post("/projects", asyncRoute(async (request, response) => {

@@ -1,38 +1,17 @@
 <script setup lang="ts">
 import { ArrowUpRight } from "lucide-vue-next";
+import { onMounted, ref } from "vue";
+import { homeContent as initialHome } from "@shared/content";
+import { api } from "../services/api";
 import SiteFooter from "../components/SiteFooter.vue";
 import SiteHeader from "../components/SiteHeader.vue";
+import SiteLogo from "../components/SiteLogo.vue";
 
-const cards = [
-  {
-    title: "简介",
-    english: "ABOUT",
-    image: "/images/photos/daily-02.jpg",
-    route: "/about",
-    ground: "var(--my-about-ground)",
-  },
-  {
-    title: "项目",
-    english: "PROJECTS",
-    image: "/images/photos/daily-01.jpg",
-    route: "/projects",
-    ground: "var(--my-about-ground)",
-  },
-  {
-    title: "摄影",
-    english: "PHOTOGRAPHY",
-    image: "/images/photos/daily-03.jpg",
-    route: "/photography",
-    ground: "var(--my-photography-ground)",
-  },
-  {
-    title: "书法",
-    english: "CALLIGRAPHY",
-    image: "/images/photos/daily-04.jpg",
-    route: "/calligraphy",
-    ground: "var(--my-calligraphy-ground)",
-  },
-];
+const home = ref(initialHome);
+
+onMounted(async () => {
+  home.value = await api.getHome();
+});
 </script>
 
 <template>
@@ -42,16 +21,18 @@ const cards = [
       <section class="home__hero" aria-labelledby="home-title">
         <div class="home__identity" data-enter>
           <div class="home__avatar">
-            <img src="/images/home/avatar.svg" alt="静听风声的插画头像" />
+            <img :src="home.avatar" :alt="`${home.name}的头像`" />
             <span aria-hidden="true" />
           </div>
-          <h1 id="home-title">静听风声</h1>
+          <div class="home__brand">
+            <h1 id="home-title">{{ home.name }}</h1>
+          </div>
         </div>
 
         <nav class="home__cards" aria-label="个人栏目">
           <RouterLink
-            v-for="(card, index) in cards"
-            :key="card.route"
+            v-for="(card, index) in home.cards"
+            :key="`${card.route}-${index}`"
             class="home-card"
             :to="card.route"
             :aria-label="`查看${card.title}`"
@@ -113,6 +94,8 @@ const cards = [
     height: 8.375rem;
     margin: 0.4375rem;
     display: block;
+    border-radius: 50%;
+    object-fit: cover;
   }
 
   span {
@@ -126,8 +109,16 @@ const cards = [
   }
 }
 
-h1 {
+.home__brand {
   margin: 1.25rem 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+}
+
+h1 {
+  margin: 0;
   font-family: var(--font-display);
   font-size: 2.875rem;
   font-weight: 500;
@@ -271,8 +262,17 @@ h1 {
     }
   }
 
-  h1 {
+  .home__brand {
     margin-top: 0.5rem;
+    gap: 0.625rem;
+
+    .site-logo {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
+
+  h1 {
     font-size: 1.75rem;
     letter-spacing: 0.12em;
   }

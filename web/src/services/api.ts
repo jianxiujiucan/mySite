@@ -1,6 +1,13 @@
-import { albums, calligraphyWorks, profile, projects } from "@shared/content";
+import {
+  albums,
+  calligraphyWorks,
+  homeContent,
+  profile,
+  projects,
+} from "@shared/content";
 import type {
   CalligraphyWork,
+  HomeContent,
   PhotoAlbum,
   Profile,
   Project,
@@ -17,6 +24,7 @@ async function request<T>(url: string, fallback: T): Promise<T> {
 }
 
 export const api = {
+  getHome: () => request<HomeContent>("/api/home", homeContent),
   getProfile: () => request<Profile>("/api/profile", profile),
   getProjects: () => request<Project[]>("/api/projects", projects),
   getProject: (slug: string) =>

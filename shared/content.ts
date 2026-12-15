@@ -1,4 +1,11 @@
-import type { CalligraphyWork, PhotoAlbum, Profile, Project } from "./types";
+import type {
+  CalligraphyWork,
+  HomeCard,
+  HomeContent,
+  PhotoAlbum,
+  Profile,
+  Project,
+} from "./types";
 
 export const profile: Profile = {
   name: "静听风声",
@@ -9,6 +16,43 @@ export const profile: Profile = {
     "我喜欢清楚、耐看的表达，也愿意花时间把细节打磨好。这里不追求更新得很快，只把值得保留的内容慢慢收进来。",
     "欢迎从首页选择一个栏目，慢慢翻看。",
   ],
+};
+
+export const homeCards: HomeCard[] = [
+  {
+    title: "简介",
+    english: "ABOUT",
+    image: "/images/photos/daily-02.jpg",
+    route: "/about",
+    ground: "#afac9d",
+  },
+  {
+    title: "项目",
+    english: "PROJECTS",
+    image: "/images/photos/daily-01.jpg",
+    route: "/projects",
+    ground: "#afac9d",
+  },
+  {
+    title: "摄影",
+    english: "PHOTOGRAPHY",
+    image: "/images/photos/daily-03.jpg",
+    route: "/photography",
+    ground: "#afac9d",
+  },
+  {
+    title: "书法",
+    english: "CALLIGRAPHY",
+    image: "/images/photos/daily-04.jpg",
+    route: "/calligraphy",
+    ground: "#afac9d",
+  },
+];
+
+export const homeContent: HomeContent = {
+  name: profile.name,
+  avatar: profile.avatar,
+  cards: homeCards,
 };
 
 export const projects: Project[] = [
