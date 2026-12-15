@@ -8,7 +8,13 @@ import {
   Trash2,
 } from "lucide-vue-next";
 import { onMounted, ref, toRaw } from "vue";
+import BatchUploadButton from "../components/BatchUploadButton.vue";
 import ImageField from "../components/ImageField.vue";
+import {
+  batchFailureMessage,
+  titleFromFilename,
+  uploadBatch,
+} from "../batchUpload";
 import {
   adminApi,
   adminRequest,
@@ -23,6 +29,9 @@ const loading = ref(true);
 const saving = ref(false);
 const savingPhoto = ref<number | null>(null);
 const savingAlbumOrder = ref(false);
+const batchUploading = ref(false);
+const batchCompleted = ref(0);
+const batchTotal = ref(0);
 const draggedAlbumId = ref<number | null>(null);
 const dragOverAlbumId = ref<number | null>(null);
 const message = ref("");
@@ -110,6 +119,50 @@ function addPhoto() {
     title: "",
     description: "",
   });
+}
+
+async function batchUploadPhotos(files: File[]) {
+  const albumId = draft.value?.id;
+  if (!albumId || !files.length || batchUploading.value) return;
+
+  batchUploading.value = true;
+  message.value = "";
+  error.value = "";
+  try {
+    const result = await uploadBatch(
+      [...files].reverse(),
+      async (file, url) => {
+        const title = titleFromFilename(file.name);
+        await adminRequest(`/albums/${albumId}/photos`, {
+          method: "POST",
+          body: {
+            albumId,
+            src: url,
+            alt: title,
+            title,
+            description: "",
+          },
+        });
+      },
+      (completed, total) => {
+        batchCompleted.value = completed;
+        batchTotal.value = total;
+      },
+    );
+    if (result.saved) {
+      await load(albumId);
+      message.value = `已批量上传并保存 ${result.saved} 张照片。`;
+    }
+    if (result.failures.length) {
+      error.value = batchFailureMessage(result.failures);
+    }
+  } catch (reason) {
+    error.value = errorMessage(reason);
+  } finally {
+    batchUploading.value = false;
+    batchCompleted.value = 0;
+    batchTotal.value = 0;
+  }
 }
 
 async function savePhoto(photo: AdminPhoto, index: number) {
@@ -305,16 +358,28 @@ async function dropAlbum(targetAlbumId: number) {
 
         <div class="admin-subheading">
           <h2>照片管理</h2>
-          <button
-            class="admin-button admin-button--secondary"
-            type="button"
-            :disabled="!draft.id"
-            @click="addPhoto"
-          >
-            <Plus :size="16" aria-hidden="true" />
-            添加照片
-          </button>
+          <div class="admin-button-group">
+            <BatchUploadButton
+              :busy="batchUploading"
+              :disabled="!draft.id"
+              :completed="batchCompleted"
+              :total="batchTotal"
+              @select="batchUploadPhotos"
+            />
+            <button
+              class="admin-button admin-button--secondary"
+              type="button"
+              :disabled="!draft.id || batchUploading"
+              @click="addPhoto"
+            >
+              <Plus :size="16" aria-hidden="true" />
+              添加照片
+            </button>
+          </div>
         </div>
+        <p class="admin-batch-note">
+          批量上传可一次选择多张图片，每张不超过 8MB；保存后标题默认使用文件名，可再逐张修改。
+        </p>
         <p v-if="!draft.id" class="admin-empty">请先保存相册，再添加照片。</p>
         <p v-else-if="!draft.photos.length" class="admin-empty">这个相册还没有照片。</p>
         <div v-else class="admin-photo-list">

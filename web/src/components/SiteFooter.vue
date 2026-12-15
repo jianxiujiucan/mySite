@@ -4,8 +4,8 @@ defineProps<{ note?: string }>();
 
 <template>
   <footer class="site-footer">
-    <span>© 2026 NING JING</span>
-    <span>{{ note || "LESS, BUT WITH INTENT" }}</span>
+    <span>© 2026 版权所有</span>
+    <span>商业合作联系：jianxiujiucan@163.com</span>
   </footer>
 </template>
 

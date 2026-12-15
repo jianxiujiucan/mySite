@@ -24,11 +24,13 @@ onMounted(async () => {
       />
 
       <div class="project-grid">
-        <RouterLink
+        <a
           v-for="(project, index) in projects"
           :key="project.slug"
           class="project-card"
-          :to="`/projects/${project.slug}`"
+          :href="project.relatedRoute"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           <div class="project-card__image">
             <img
@@ -46,9 +48,9 @@ onMounted(async () => {
               <h2>{{ project.title }}</h2>
               <ArrowUpRight :size="22" aria-hidden="true" />
             </div>
-            <p class="project-card__summary">{{ project.summary }}</p>
+            <p class="project-card__description">{{ project.description }}</p>
           </div>
-        </RouterLink>
+        </a>
       </div>
     </main>
     <SiteFooter />
@@ -124,11 +126,12 @@ onMounted(async () => {
   }
 }
 
-.project-card__summary {
+.project-card__description {
   margin: 1rem 0 0;
   color: var(--my-muted-color);
   font-size: 0.875rem;
   line-height: 1.85;
+  white-space: pre-line;
 }
 
 @media (max-width: 1023px) {

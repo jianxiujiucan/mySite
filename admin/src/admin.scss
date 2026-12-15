@@ -374,6 +374,21 @@
   border-top: 1px solid var(--my-line-color);
 }
 
+.admin-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.admin-batch-note {
+  margin: -0.5rem 0 1.25rem;
+  color: var(--my-muted-color);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
 .admin-message {
   margin: 0 0 1.25rem;
   padding: 0.875rem 1rem;
@@ -562,10 +577,21 @@
 
   .admin-page__header {
     align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
 
     h1 {
       font-size: 2rem;
     }
+  }
+
+  .admin-subheading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-button-group {
+    justify-content: flex-start;
   }
 
   .admin-image-field__actions {

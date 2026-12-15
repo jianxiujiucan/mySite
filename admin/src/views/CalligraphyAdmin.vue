@@ -7,7 +7,13 @@ import {
   Trash2,
 } from "lucide-vue-next";
 import { onMounted, ref, toRaw } from "vue";
+import BatchUploadButton from "../components/BatchUploadButton.vue";
 import ImageField from "../components/ImageField.vue";
+import {
+  batchFailureMessage,
+  titleFromFilename,
+  uploadBatch,
+} from "../batchUpload";
 import {
   adminApi,
   adminRequest,
@@ -19,6 +25,9 @@ const works = ref<AdminWork[]>([]);
 const draft = ref<AdminWork | null>(null);
 const loading = ref(true);
 const saving = ref(false);
+const batchUploading = ref(false);
+const batchCompleted = ref(0);
+const batchTotal = ref(0);
 const message = ref("");
 const error = ref("");
 
@@ -83,6 +92,53 @@ async function save() {
   }
 }
 
+async function batchUploadWorks(files: File[]) {
+  if (!files.length || batchUploading.value) return;
+
+  batchUploading.value = true;
+  message.value = "";
+  error.value = "";
+  const createdIds: number[] = [];
+  const batchId = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  try {
+    const result = await uploadBatch(
+      files,
+      async (file, url, index) => {
+        const title = titleFromFilename(file.name);
+        const created = await adminRequest<{ id: number }>("/calligraphy", {
+          method: "POST",
+          body: {
+            slug: `work-${batchId}-${index + 1}`,
+            title,
+            src: url,
+            alt: title,
+            ratio: "4 / 5",
+            description: "",
+          },
+        });
+        createdIds.push(created.id);
+      },
+      (completed, total) => {
+        batchCompleted.value = completed;
+        batchTotal.value = total;
+      },
+    );
+    if (result.saved) {
+      await load(createdIds[0]);
+      message.value = `已批量上传并保存 ${result.saved} 件书法作品。`;
+    }
+    if (result.failures.length) {
+      error.value = batchFailureMessage(result.failures);
+    }
+  } catch (reason) {
+    error.value = errorMessage(reason);
+  } finally {
+    batchUploading.value = false;
+    batchCompleted.value = 0;
+    batchTotal.value = 0;
+  }
+}
+
 async function remove() {
   if (!draft.value?.id || !window.confirm(`确定删除“${draft.value.title}”吗？`)) return;
   try {
@@ -104,12 +160,28 @@ async function remove() {
         <p class="admin-kicker">CALLIGRAPHY</p>
         <h1>书法管理</h1>
       </div>
-      <button class="admin-button" type="button" @click="createWork">
-        <Plus :size="16" aria-hidden="true" />
-        添加作品
-      </button>
+      <div class="admin-button-group">
+        <BatchUploadButton
+          :busy="batchUploading"
+          :completed="batchCompleted"
+          :total="batchTotal"
+          @select="batchUploadWorks"
+        />
+        <button
+          class="admin-button"
+          type="button"
+          :disabled="batchUploading"
+          @click="createWork"
+        >
+          <Plus :size="16" aria-hidden="true" />
+          添加作品
+        </button>
+      </div>
     </header>
 
+    <p class="admin-batch-note">
+      批量上传可一次选择多张图片，每张不超过 8MB；保存后标题默认使用文件名，显示比例默认为 4:5。
+    </p>
     <p v-if="message" class="admin-message" role="status">{{ message }}</p>
     <p v-if="error" class="admin-message admin-message--error" role="alert">{{ error }}</p>
     <p v-if="loading" class="admin-loading">正在读取书法作品…</p>

@@ -32,7 +32,7 @@ onMounted(async () => {
       <PageHeading
         title="书法"
         english="CALLIGRAPHY WALL"
-        description="保留纸张的原本比例。点击一张字稿，放大后可以继续翻看。"
+        description="以下皆为本人原创作品，商用请底部邮件联系。"
       />
 
       <div class="calligraphy-wall">
