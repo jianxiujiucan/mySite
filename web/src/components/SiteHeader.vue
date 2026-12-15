@@ -97,7 +97,7 @@ const navigation = [
 
     &:hover,
     &.router-link-active {
-      color: var(--my-main-color);
+      color: var(--my-main-text-color);
     }
 
     &.router-link-active::after {

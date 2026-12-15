@@ -27,7 +27,7 @@ import SiteHeader from "../components/SiteHeader.vue";
   justify-content: center;
 
   > p {
-    color: var(--my-main-color);
+    color: var(--my-main-text-color);
     font-family: var(--font-english);
     font-size: 0.75rem;
     letter-spacing: 0.15em;

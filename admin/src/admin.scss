@@ -59,7 +59,7 @@
     cursor: pointer;
 
     &:hover {
-      color: var(--my-main-color);
+      color: var(--my-main-text-color);
     }
   }
 }
@@ -93,7 +93,7 @@
 
     &:hover,
     &.router-link-active {
-      background: var(--my-secondary-color);
+      background: var(--my-secondary-soft-color);
       color: var(--my-text-color);
     }
 
@@ -129,7 +129,7 @@
 
 .admin-kicker {
   margin: 0;
-  color: var(--my-main-color);
+  color: var(--my-main-text-color);
   font-family: var(--font-english);
   font-size: 0.6875rem;
   font-weight: 500;
@@ -334,6 +334,7 @@
   &:hover:not(:disabled) {
     background: var(--my-main-color);
     border-color: var(--my-main-color);
+    color: var(--my-surface-color);
     transform: translateY(-1px);
   }
 
@@ -349,7 +350,8 @@
   color: var(--my-text-color);
 
   &:hover:not(:disabled) {
-    background: var(--my-secondary-color);
+    border-color: var(--my-main-color);
+    background: var(--my-background-color);
     color: var(--my-text-color);
   }
 }
@@ -393,7 +395,7 @@
   margin: 0 0 1.25rem;
   padding: 0.875rem 1rem;
   border-left: 3px solid var(--my-success-color);
-  background: var(--my-secondary-color);
+  background: var(--my-secondary-soft-color);
   color: var(--my-success-color);
   font-size: 0.8125rem;
 }
@@ -488,8 +490,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--my-secondary-color);
-  color: var(--my-main-color);
+  background: var(--my-secondary-soft-color);
+  color: var(--my-main-text-color);
 }
 
 .admin-login__intro {

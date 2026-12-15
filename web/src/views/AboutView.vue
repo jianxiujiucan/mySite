@@ -51,7 +51,7 @@ onMounted(async () => {
 
 .about__eyebrow {
   margin: 0 0 1.25rem;
-  color: var(--my-main-color);
+  color: var(--my-main-text-color);
   font-family: var(--font-english);
   font-size: 0.75rem;
   letter-spacing: 0.16em;

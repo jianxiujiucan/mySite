@@ -129,7 +129,7 @@ onMounted(async () => {
   font-size: 1rem;
 
   > span {
-    color: var(--my-main-color);
+    color: var(--my-main-text-color);
     font-family: var(--font-english);
     font-size: 0.625rem;
   }

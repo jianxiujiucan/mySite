@@ -87,7 +87,7 @@ watch(() => route.params.slug, load);
 
   p {
     margin: 0 0 0.75rem;
-    color: var(--my-main-color);
+    color: var(--my-main-text-color);
     font-size: 0.75rem;
     letter-spacing: 0.12em;
   }
@@ -108,7 +108,7 @@ watch(() => route.params.slug, load);
     font-size: 0.875rem;
 
     &:hover {
-      color: var(--my-main-color);
+      color: var(--my-main-text-color);
     }
   }
 }

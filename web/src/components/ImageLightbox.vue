@@ -192,6 +192,7 @@ onBeforeUnmount(() => {
 
   &:hover {
     background: var(--my-main-color);
+    color: var(--my-surface-color);
   }
 }
 

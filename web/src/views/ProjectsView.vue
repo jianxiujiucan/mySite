@@ -101,7 +101,7 @@ onMounted(async () => {
 
 .project-card__meta {
   margin: 0 0 0.75rem;
-  color: var(--my-main-color);
+  color: var(--my-main-text-color);
   font-family: var(--font-english);
   font-size: 0.625rem;
   letter-spacing: 0.12em;
@@ -122,7 +122,7 @@ onMounted(async () => {
 
   svg {
     flex: 0 0 auto;
-    color: var(--my-main-color);
+    color: var(--my-main-text-color);
   }
 }
 

@@ -125,7 +125,7 @@ p {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  color: var(--my-main-color);
+  color: var(--my-main-text-color);
 
   span {
     white-space: nowrap;

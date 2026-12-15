@@ -1,23 +1,25 @@
 :root {
-  --my-main-color: #c5523a;
-  --my-secondary-color: #e4e1d8;
-  --my-accent-color: #a9b0a2;
-  --my-soft-color: #aebbc0;
-  --my-background-color: #f2f0e9;
-  --my-surface-color: #faf9f5;
-  --my-text-color: #20211e;
-  --my-muted-color: #777a71;
-  --my-line-color: #d2d0c8;
-  --my-about-ground: #e7e3db;
-  --my-projects-ground: #e2e5df;
-  --my-photography-ground: #e1e5e5;
-  --my-calligraphy-ground: #e8e1d9;
-  --my-overlay-color: rgb(20 21 18 / 94%);
-  --my-overlay-button: rgb(250 249 245 / 12%);
-  --my-shadow-color: rgb(32 33 30 / 8%);
-  --my-danger-color: #a63e32;
-  --my-success-color: #39705a;
-  --my-input-color: #fffdfa;
+  --my-main-color: #514549;
+  --my-main-text-color: #514549;
+  --my-secondary-color: #afac9d;
+  --my-secondary-soft-color: #dcd8ce;
+  --my-accent-color: #afac9d;
+  --my-soft-color: #afac9d;
+  --my-background-color: #f7f5ef;
+  --my-surface-color: #fcfaf5;
+  --my-text-color: #514549;
+  --my-muted-color: #6a6063;
+  --my-line-color: #afac9d;
+  --my-about-ground: #afac9d;
+  --my-projects-ground: #afac9d;
+  --my-photography-ground: #afac9d;
+  --my-calligraphy-ground: #afac9d;
+  --my-overlay-color: rgb(81 69 73 / 96%);
+  --my-overlay-button: rgb(252 250 245 / 16%);
+  --my-shadow-color: rgb(81 69 73 / 12%);
+  --my-danger-color: #6f2530;
+  --my-success-color: #263e34;
+  --my-input-color: #fcfaf5;
   --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
   --font-body: "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --font-english: "Work Sans", "Noto Sans SC", Arial, sans-serif;
@@ -131,6 +133,7 @@ img {
   &:hover {
     background: var(--my-main-color);
     border-color: var(--my-main-color);
+    color: var(--my-surface-color);
     transform: translateY(-2px);
   }
 

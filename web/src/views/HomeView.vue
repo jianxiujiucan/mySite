@@ -7,28 +7,28 @@ const cards = [
   {
     title: "简介",
     english: "ABOUT",
-    image: "/images/home/about.svg",
+    image: "/images/photos/daily-02.jpg",
     route: "/about",
     ground: "var(--my-about-ground)",
   },
   {
     title: "项目",
     english: "PROJECTS",
-    image: "/images/home/projects.svg",
+    image: "/images/photos/daily-01.jpg",
     route: "/projects",
-    ground: "var(--my-projects-ground)",
+    ground: "var(--my-about-ground)",
   },
   {
     title: "摄影",
     english: "PHOTOGRAPHY",
-    image: "/images/home/photography.svg",
+    image: "/images/photos/daily-03.jpg",
     route: "/photography",
     ground: "var(--my-photography-ground)",
   },
   {
     title: "书法",
     english: "CALLIGRAPHY",
-    image: "/images/home/calligraphy.svg",
+    image: "/images/photos/daily-04.jpg",
     route: "/calligraphy",
     ground: "var(--my-calligraphy-ground)",
   },
@@ -178,9 +178,9 @@ h1 {
   img {
     width: 100%;
     height: 100%;
-    padding: 0.5rem 0.75rem;
+
     display: block;
-    object-fit: contain;
+    object-fit: cover;
     transition: transform 350ms ease;
   }
 
@@ -192,7 +192,7 @@ h1 {
 .home-card__index {
   display: block;
   margin: 0.625rem 1.25rem 0;
-  color: var(--my-main-color);
+  color: var(--my-main-text-color);
   font-family: var(--font-english);
   font-size: 0.625rem;
   font-weight: 500;
@@ -221,7 +221,7 @@ h1 {
   position: absolute;
   top: 13.8125rem;
   right: 1.25rem;
-  color: var(--my-main-color);
+  color: var(--my-main-text-color);
   transition: transform 180ms ease;
 
   .home-card:hover & {
@@ -291,10 +291,6 @@ h1 {
   .home-card__art {
     height: clamp(5.625rem, 28.2051vw, 8.5rem);
     margin: 2.5641vw 2.5641vw 0;
-
-    img {
-      padding: 0.375rem;
-    }
   }
 
   .home-card__index {

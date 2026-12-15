@@ -30,7 +30,7 @@ defineProps<{
 
 .page-heading__english {
   margin: 0 0 0.75rem;
-  color: var(--my-main-color);
+  color: var(--my-main-text-color);
   font-family: var(--font-english);
   font-size: 0.6875rem;
   font-weight: 500;
