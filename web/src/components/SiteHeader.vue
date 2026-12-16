@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { useRoute } from "vue-router";
 import SiteLogo from "./SiteLogo.vue";
+import { indicatorReady, indicatorStyle } from "./siteNavState";
 
 defineProps<{ inner?: boolean }>();
 
@@ -9,6 +12,60 @@ const navigation = [
   { to: "/photography", label: "摄影" },
   { to: "/calligraphy", label: "书法" },
 ];
+
+const route = useRoute();
+const navElement = ref<HTMLElement | null>(null);
+let resizeObserver: ResizeObserver | null = null;
+
+function activeLink() {
+  const activeIndex = navigation.findIndex(
+    (item) => route.path === item.to || route.path.startsWith(`${item.to}/`),
+  );
+  if (activeIndex < 0) return null;
+  return navElement.value?.querySelectorAll("a")[activeIndex] || null;
+}
+
+function updateIndicator(target?: HTMLElement) {
+  const nav = navElement.value;
+  if (!nav) return;
+  const link = target || activeLink();
+  if (!link) {
+    indicatorStyle.value = { width: "0px", transform: "translateX(0px)" };
+    return;
+  }
+  const navRect = nav.getBoundingClientRect();
+  const linkRect = link.getBoundingClientRect();
+  indicatorStyle.value = {
+    width: `${linkRect.width}px`,
+    transform: `translateX(${linkRect.left - navRect.left}px)`,
+  };
+}
+
+function moveIndicator(event: MouseEvent | FocusEvent) {
+  updateIndicator(event.currentTarget as HTMLElement);
+}
+
+function resetIndicator() {
+  updateIndicator();
+}
+
+watch(() => route.fullPath, () => nextTick(resetIndicator));
+
+onMounted(() => {
+  nextTick(() => {
+    resetIndicator();
+    if (navElement.value) {
+      resizeObserver = new ResizeObserver(resetIndicator);
+      resizeObserver.observe(navElement.value);
+    }
+    requestAnimationFrame(() => {
+      indicatorReady.value = true;
+    });
+  });
+  document.fonts?.ready.then(resetIndicator);
+});
+
+onUnmounted(() => resizeObserver?.disconnect());
 </script>
 
 <template>
@@ -17,10 +74,25 @@ const navigation = [
       <SiteLogo :size="28" />
       <span>静听风声</span>
     </RouterLink>
-    <nav v-if="inner" class="site-nav" aria-label="栏目导航">
-      <RouterLink v-for="item in navigation" :key="item.to" :to="item.to">
+    <nav
+      v-if="inner"
+      ref="navElement"
+      class="site-nav"
+      :class="{ 'site-nav--ready': indicatorReady }"
+      aria-label="栏目导航"
+      @mouseleave="resetIndicator"
+    >
+      <RouterLink
+        v-for="item in navigation"
+        :key="item.to"
+        :to="item.to"
+        @mouseenter="moveIndicator"
+        @focus="moveIndicator"
+        @blur="resetIndicator"
+      >
         {{ item.label }}
       </RouterLink>
+      <span class="site-nav__indicator" :style="indicatorStyle" aria-hidden="true" />
     </nav>
     <span v-else class="site-header__edition">PERSONAL COLLECTION / 2026</span>
   </header>
@@ -62,6 +134,7 @@ const navigation = [
 }
 
 .site-nav {
+  position: relative;
   margin-left: auto;
   display: flex;
   align-items: center;
@@ -78,27 +151,24 @@ const navigation = [
     white-space: nowrap;
     transition: color 160ms ease;
 
-    &::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      bottom: 0.375rem;
-      left: 0;
-      height: 1px;
-      background: var(--my-main-color);
-      transform: scaleX(0);
-      transition: transform 160ms ease;
-    }
-
     &:hover,
     &.router-link-active {
       color: var(--my-main-text-color);
     }
-
-    &.router-link-active::after {
-      transform: scaleX(1);
-    }
   }
+}
+
+.site-nav__indicator {
+  position: absolute;
+  bottom: 0.375rem;
+  left: 0;
+  height: 1px;
+  background: var(--my-main-color);
+  pointer-events: none;
+}
+
+.site-nav--ready .site-nav__indicator {
+  transition: transform 180ms ease, width 180ms ease;
 }
 
 @media (max-width: 640px) {

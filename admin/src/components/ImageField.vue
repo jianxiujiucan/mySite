@@ -3,10 +3,14 @@ import { Image as ImageIcon, LoaderCircle, Upload } from "lucide-vue-next";
 import { ref, useId, watch } from "vue";
 import { adminApi, errorMessage } from "../api";
 
-const props = defineProps<{
-  modelValue: string;
-  label: string;
-}>();
+const props = withDefaults(
+  defineProps<{
+    modelValue: string;
+    label: string;
+    split?: boolean;
+  }>(),
+  { split: false },
+);
 const emit = defineEmits<{
   "update:modelValue": [value: string];
 }>();
@@ -48,8 +52,8 @@ async function upload(event: Event) {
 </script>
 
 <template>
-  <div class="admin-image-field">
-    <label :for="id">{{ label }}</label>
+  <div class="admin-image-field" :class="{ 'admin-image-field--split': split }">
+    <label v-if="!split" :for="id">{{ label }}</label>
     <div class="admin-image-field__preview">
       <img
         v-if="modelValue && !previewFailed"
@@ -59,25 +63,30 @@ async function upload(event: Event) {
       />
       <ImageIcon v-else :size="30" aria-hidden="true" />
     </div>
-    <input
-      :id="id"
-      type="text"
-      :value="modelValue"
-      placeholder="粘贴 https:// 图片外链，或上传本地图片"
-      @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
-    />
-    <div class="admin-image-field__actions">
-      <button
-        class="admin-button admin-button--secondary"
-        type="button"
-        :disabled="uploading"
-        @click="fileInput?.click()"
-      >
-        <LoaderCircle v-if="uploading" class="spin" :size="16" aria-hidden="true" />
-        <Upload v-else :size="16" aria-hidden="true" />
-        {{ uploading ? "正在上传" : "上传本地图片" }}
-      </button>
-      <span>JPG / PNG / WebP / GIF / AVIF，最大 8MB</span>
+    <div class="admin-image-field__content">
+      <slot />
+      <label v-if="split" :for="id">{{ label }}</label>
+      <input
+        :id="id"
+        type="text"
+        :value="modelValue"
+        placeholder="粘贴 https:// 图片外链，或上传本地图片"
+        @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)"
+      />
+      <div class="admin-image-field__actions">
+        <button
+          class="admin-button admin-button--secondary"
+          type="button"
+          :disabled="uploading"
+          @click="fileInput?.click()"
+        >
+          <LoaderCircle v-if="uploading" class="spin" :size="16" aria-hidden="true" />
+          <Upload v-else :size="16" aria-hidden="true" />
+          {{ uploading ? "正在上传" : "上传本地图片" }}
+        </button>
+        <span>JPG / PNG / WebP / GIF / AVIF，最大 8MB</span>
+      </div>
+      <p v-if="error" class="admin-form-error">{{ error }}</p>
     </div>
     <input
       ref="fileInput"
@@ -86,6 +95,5 @@ async function upload(event: Event) {
       accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
       @change="upload"
     />
-    <p v-if="error" class="admin-form-error">{{ error }}</p>
   </div>
 </template>

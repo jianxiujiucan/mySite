@@ -25,6 +25,7 @@ onMounted(async () => {
             <span aria-hidden="true" />
           </div>
           <div class="home__brand">
+            <SiteLogo :size="52" label="静听风声网站标志" />
             <h1 id="home-title">{{ home.name }}</h1>
           </div>
         </div>

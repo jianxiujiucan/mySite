@@ -32,7 +32,7 @@ onMounted(async () => {
       <PageHeading
         title="书法"
         english="CALLIGRAPHY WALL"
-        description="以下皆为本人原创作品，商用请底部邮件联系。"
+        description="以下皆为本人原创作品，如若商用，请于底部邮件联系。"
       />
 
       <div class="calligraphy-wall">

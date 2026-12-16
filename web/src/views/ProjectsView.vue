@@ -19,13 +19,13 @@ onMounted(async () => {
     <main id="main-content" class="page-main">
       <PageHeading
         title="项目"
-        english="SELECTED PROJECTS"
-        description="从页面结构到看图方式，记录这个个人网站里的具体实践。"
+        english="PROJECTS"
+        description="独立完成设计到前端，以及页面逻辑到后端服务。"
       />
 
       <div class="project-grid">
         <a
-          v-for="(project, index) in projects"
+          v-for="project in projects"
           :key="project.slug"
           class="project-card"
           :href="project.relatedRoute"
@@ -41,12 +41,8 @@ onMounted(async () => {
             />
           </div>
           <div class="project-card__body">
-            <p class="project-card__meta">
-              {{ String(index + 1).padStart(2, "0") }} / {{ project.english }}
-            </p>
             <div class="project-card__title">
               <h2>{{ project.title }}</h2>
-              <ArrowUpRight :size="22" aria-hidden="true" />
             </div>
             <p class="project-card__description">{{ project.description }}</p>
           </div>
@@ -61,13 +57,17 @@ onMounted(async () => {
 .project-grid {
   margin-top: 3.5rem;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .project-card {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
   overflow: hidden;
-  border-top: 2px solid var(--my-text-color);
+  border-left: 2px solid var(--my-text-color);
   background: var(--my-surface-color);
   transition: transform 180ms ease, box-shadow 180ms ease;
 
@@ -78,7 +78,9 @@ onMounted(async () => {
 }
 
 .project-card__image {
-  aspect-ratio: 3 / 2;
+  width: 100px;
+  height: 100px;
+  flex: 0 0 100px;
   overflow: hidden;
   background: var(--my-secondary-color);
 
@@ -96,15 +98,8 @@ onMounted(async () => {
 }
 
 .project-card__body {
-  padding: 1.5rem;
-}
-
-.project-card__meta {
-  margin: 0 0 0.75rem;
-  color: var(--my-main-text-color);
-  font-family: var(--font-english);
-  font-size: 0.625rem;
-  letter-spacing: 0.12em;
+  min-width: 0;
+  flex: 1;
 }
 
 .project-card__title {
@@ -116,7 +111,7 @@ onMounted(async () => {
   h2 {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 1.375rem;
+    font-size: 1.25rem;
     font-weight: 500;
   }
 
@@ -127,24 +122,23 @@ onMounted(async () => {
 }
 
 .project-card__description {
-  margin: 1rem 0 0;
+  margin: 0.625rem 0 0;
   color: var(--my-muted-color);
   font-size: 0.875rem;
-  line-height: 1.85;
+  line-height: 1.7;
   white-space: pre-line;
-}
-
-@media (max-width: 1023px) {
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 640px) {
   .project-grid {
     margin-top: 2rem;
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1rem;
+  }
+
+  .project-card {
+    padding: 0.875rem;
+    gap: 1rem;
   }
 }
 </style>

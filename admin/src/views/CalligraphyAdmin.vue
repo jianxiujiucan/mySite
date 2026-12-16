@@ -81,7 +81,10 @@ async function save() {
     const isNew = !draft.value.id;
     const result = await adminRequest<{ id?: number }>(
       isNew ? "/calligraphy" : `/calligraphy/${draft.value.id}`,
-      { method: isNew ? "POST" : "PUT", body: draft.value },
+      {
+        method: isNew ? "POST" : "PUT",
+        body: { ...draft.value, alt: draft.value.title },
+      },
     );
     await load(isNew ? result.id : draft.value.id);
     message.value = "书法作品已保存。";
@@ -154,7 +157,7 @@ async function remove() {
 </script>
 
 <template>
-  <div class="admin-page">
+  <div class="admin-page admin-compact-inputs">
     <header class="admin-page__header">
       <div>
         <p class="admin-kicker">CALLIGRAPHY</p>
@@ -208,34 +211,32 @@ async function remove() {
         <div class="admin-editor__header">
           <h2>{{ draft.id ? "编辑作品" : "添加作品" }}</h2>
         </div>
-        <div class="admin-form-grid">
-          <div class="admin-field">
-            <label for="work-title">作品标题</label>
-            <input id="work-title" v-model="draft.title" required />
+        <ImageField
+          v-model="draft.src"
+          class="admin-media-editor"
+          label="书法作品图片"
+          split
+        >
+          <div class="admin-form-grid admin-media-editor__fields">
+            <div class="admin-field">
+              <label for="work-title">作品标题</label>
+              <input id="work-title" v-model="draft.title" required />
+            </div>
+            <div class="admin-field">
+              <label for="work-slug">内容标识</label>
+              <input id="work-slug" v-model="draft.slug" required />
+            </div>
+            <div class="admin-field">
+              <label for="work-ratio">照片墙显示比例</label>
+              <select id="work-ratio" v-model="draft.ratio">
+                <option value="1 / 1">1:1 方形</option>
+                <option value="4 / 5">4:5 竖幅</option>
+                <option value="3 / 4">3:4 竖幅</option>
+                <option value="2 / 3">2:3 长竖幅</option>
+              </select>
+            </div>
           </div>
-          <div class="admin-field">
-            <label for="work-slug">内容标识</label>
-            <input id="work-slug" v-model="draft.slug" required />
-          </div>
-          <ImageField v-model="draft.src" label="书法作品图片" />
-          <div class="admin-field admin-field--full">
-            <label for="work-alt">无障碍描述</label>
-            <input id="work-alt" v-model="draft.alt" required />
-          </div>
-          <div class="admin-field">
-            <label for="work-ratio">照片墙显示比例</label>
-            <select id="work-ratio" v-model="draft.ratio">
-              <option value="1 / 1">1:1 方形</option>
-              <option value="4 / 5">4:5 竖幅</option>
-              <option value="3 / 4">3:4 竖幅</option>
-              <option value="2 / 3">2:3 长竖幅</option>
-            </select>
-          </div>
-          <div class="admin-field admin-field--full">
-            <label for="work-description">作品详情</label>
-            <textarea id="work-description" v-model="draft.description" rows="5" />
-          </div>
-        </div>
+        </ImageField>
         <div class="admin-form-actions">
           <button class="admin-button" type="submit" :disabled="saving">
             <LoaderCircle v-if="saving" class="spin" :size="16" aria-hidden="true" />

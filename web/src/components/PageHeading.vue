@@ -25,7 +25,6 @@ defineProps<{
   align-items: flex-end;
   gap: 3rem;
   padding-top: 1.5rem;
-  border-top: 2px solid var(--my-text-color);
 }
 
 .page-heading__english {

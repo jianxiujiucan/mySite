@@ -20,7 +20,7 @@ onMounted(async () => {
       <PageHeading
         title="摄影"
         english="PHOTO ALBUMS"
-        description="按主题收好照片。点击一组缩略图，进入相册逐张翻看。"
+        description="摄影作品集，记录生活中的美好瞬间。"
       />
 
       <div class="album-grid">

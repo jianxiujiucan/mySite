@@ -173,7 +173,10 @@ async function savePhoto(photo: AdminPhoto, index: number) {
   try {
     await adminRequest(
       photo.id ? `/photos/${photo.id}` : `/albums/${draft.value.id}/photos`,
-      { method: photo.id ? "PUT" : "POST", body: photo },
+      {
+        method: photo.id ? "PUT" : "POST",
+        body: { ...photo, alt: photo.title },
+      },
     );
     await load(draft.value.id);
     message.value = "照片内容已保存。";
@@ -268,7 +271,7 @@ async function dropAlbum(targetAlbumId: number) {
 </script>
 
 <template>
-  <div class="admin-page">
+  <div class="admin-page admin-compact-inputs">
     <header class="admin-page__header">
       <div>
         <p class="admin-kicker">PHOTOGRAPHY</p>
@@ -392,25 +395,19 @@ async function dropAlbum(targetAlbumId: number) {
             <div class="admin-editor__header">
               <h2>{{ photo.title || `照片 ${index + 1}` }}</h2>
             </div>
-            <div class="admin-form-grid">
-              <ImageField v-model="photo.src" label="照片图片" />
-              <div class="admin-field">
-                <label :for="`photo-title-${index}`">照片标题</label>
-                <input :id="`photo-title-${index}`" v-model="photo.title" required />
+            <ImageField
+              v-model="photo.src"
+              class="admin-media-editor"
+              label="照片图片"
+              split
+            >
+              <div class="admin-form-grid admin-media-editor__fields">
+                <div class="admin-field">
+                  <label :for="`photo-title-${index}`">照片标题</label>
+                  <input :id="`photo-title-${index}`" v-model="photo.title" required />
+                </div>
               </div>
-              <div class="admin-field">
-                <label :for="`photo-alt-${index}`">无障碍描述</label>
-                <input :id="`photo-alt-${index}`" v-model="photo.alt" required />
-              </div>
-              <div class="admin-field admin-field--full">
-                <label :for="`photo-description-${index}`">照片详情</label>
-                <textarea
-                  :id="`photo-description-${index}`"
-                  v-model="photo.description"
-                  rows="3"
-                />
-              </div>
-            </div>
+            </ImageField>
             <div class="admin-form-actions">
               <button
                 class="admin-button"
